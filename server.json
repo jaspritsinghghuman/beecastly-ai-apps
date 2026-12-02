@@ -2,10 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.beecastly/beecastly",
   "title": "Beecastly",
-  "description": "WhatsApp, CRM, bookings, shop, campaigns, funnels, social posts, image and video studio for your business.",
+  "description": "WhatsApp, CRM, bookings, shop, campaigns, social posts, designs and videos for your business.",
   "version": "1.0.0",
   "websiteUrl": "https://beecastly.com/docs/guides/mcp",
   "remotes": [
-    { "type": "streamable-http", "url": "https://beecastly.com/api/mcp" }
+    {
+      "type": "streamable-http",
+      "url": "https://beecastly.com/api/mcp"
+    }
   ]
 }
