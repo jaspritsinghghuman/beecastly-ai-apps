@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "beecastly": { "type": "streamable-http", "url": "https://beecastly.com/api/mcp" }
+  }
+}

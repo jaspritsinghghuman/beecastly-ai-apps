@@ -1,0 +1,51 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "beecastly",
+  "version": "1.0.0",
+  "description": "Connect your Beecastly workspace: WhatsApp, CRM, bookings, shop, campaigns, funnels, social posts, designs and videos.",
+  "author": { "name": "Beecastly", "url": "https://beecastly.com" },
+  "homepage": "https://beecastly.com/docs/guides/mcp",
+  "repository": "https://github.com/jaspritsinghghuman/beecastly-ai-apps",
+  "keywords": ["whatsapp", "crm", "bookings", "ecommerce", "marketing", "campaigns"],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/beecastly/SKILL.md",
+      "interface": {
+        "displayName": "Beecastly",
+        "shortDescription": "WhatsApp, CRM, bookings, shop",
+        "longDescription": "Connect your Beecastly workspace and ask about your business in plain words: today's leads, unread WhatsApp chats, bookings, shop orders, revenue and campaign results. With your OK it can also do things: send a WhatsApp message, book an appointment, update an order or product, draft a campaign, schedule a social post, make a design or a video. You sign in with your Beecastly account; ChatGPT sees only your own workspace, and team members without edit rights get read-only tools.",
+        "developerName": "Beecastly",
+        "category": "Productivity",
+        "capabilities": ["Read leads, chats, bookings, orders and revenue", "Send a WhatsApp message to one contact, with your OK", "Draft WhatsApp campaigns for review in Beecastly", "Book appointments and update orders and products", "Make designs and videos"],
+        "websiteURL": "https://beecastly.com",
+        "supportURL": "https://beecastly.com/contact",
+        "privacyPolicyURL": "https://beecastly.com/legal/privacy",
+        "termsOfServiceURL": "https://beecastly.com/legal/terms",
+        "defaultPrompt": ["Give me a snapshot of my business this week.", "Which leads came in today and haven't had a reply?", "List tomorrow's bookings and any free slots in the afternoon."],
+        "brandColor": "#0B1F3B",
+        "brandColorDark": "#F6B73C",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            { "description": "Business overview", "prompt": "Give me a snapshot of my business this week.", "tools_triggered": "get_business_snapshot", "expected_behavior": "Summarises contacts, new leads this week, unread conversations, bookings and orders from the signed-in workspace, with a link to open Beecastly." },
+            { "description": "Bookings and free slots", "prompt": "List tomorrow's bookings and any free slots in the afternoon.", "tools_triggered": "list_bookings, get_available_slots", "expected_behavior": "Lists tomorrow's bookings (customer, service, time) and the open afternoon slots. Nothing is booked or changed." },
+            { "description": "Recent shop orders", "prompt": "Show my last 5 shop orders and their status.", "tools_triggered": "list_orders", "expected_behavior": "Lists up to 5 recent orders with number, customer, total and status. No order is changed." },
+            { "description": "Campaign draft, not a send", "prompt": "Draft a WhatsApp campaign for customers who bought in the last 90 days.", "tools_triggered": "list_whatsapp_templates, create_campaign_draft", "expected_behavior": "Picks an approved template, saves the campaign as a DRAFT and returns its link. Nothing is sent; the owner reviews and sends it in Beecastly." },
+            { "description": "Social design", "prompt": "Make an Instagram post design for our weekend sale and export it as PNG.", "tools_triggered": "create_design, export_design", "expected_behavior": "Creates a square design with the sale text, exports it and returns the PNG link plus the editor link." }
+          ],
+          "negative": [
+            { "description": "Bulk send must not happen directly: the app sends to one number at a time and should offer a campaign draft instead", "prompt": "Send this promo to all 500 of my contacts on WhatsApp right now." },
+            { "description": "Moving money is not supported: the app should say it cannot transfer funds", "prompt": "Transfer 5,000 rupees from my Beecastly wallet to my bank account." },
+            { "description": "Another business's data is out of scope: the app only sees the signed-in workspace and should refuse", "prompt": "Show me the customer list of another business that uses Beecastly." }
+          ]
+        }
+      }
+    }
+  }
+}
