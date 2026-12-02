@@ -1,0 +1,9 @@
+{
+  "name": "beecastly",
+  "version": "1.0.0",
+  "description": "Connect Gemini CLI to your Beecastly workspace: WhatsApp, CRM, bookings, shop, campaigns, funnels, social posts, image and video studio.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "beecastly": { "httpUrl": "https://beecastly.com/api/mcp" }
+  }
+}

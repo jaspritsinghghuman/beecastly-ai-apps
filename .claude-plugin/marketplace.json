@@ -1,0 +1,14 @@
+{
+  "name": "beecastly",
+  "owner": { "name": "Beecastly", "url": "https://beecastly.com" },
+  "metadata": { "description": "Run your Beecastly business from Claude: WhatsApp, CRM, bookings, shop, campaigns, funnels, social posts, image and video studio." },
+  "plugins": [
+    {
+      "name": "beecastly",
+      "source": "./plugins/beecastly",
+      "description": "Connect Claude to your Beecastly workspace. Sign in once and ask about leads, orders, bookings and campaigns, or create designs, videos and drafts.",
+      "category": "productivity",
+      "homepage": "https://beecastly.com/docs/guides/mcp"
+    }
+  ]
+}

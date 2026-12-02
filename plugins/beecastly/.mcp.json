@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "beecastly": { "type": "http", "url": "https://beecastly.com/api/mcp" }
+  }
+}

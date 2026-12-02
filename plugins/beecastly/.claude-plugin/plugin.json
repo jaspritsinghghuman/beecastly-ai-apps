@@ -1,0 +1,8 @@
+{
+  "name": "beecastly",
+  "version": "1.0.0",
+  "description": "Connect Claude to your Beecastly workspace: WhatsApp, CRM, bookings, shop, campaigns, funnels, social posts, image and video studio.",
+  "author": { "name": "Beecastly", "url": "https://beecastly.com" },
+  "homepage": "https://beecastly.com/docs/guides/mcp",
+  "keywords": ["whatsapp", "crm", "bookings", "ecommerce", "marketing"]
+}
